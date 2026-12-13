@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">ShopLedger • Sale and invoice architecture</title>
+<desc id="desc">The browser posts an order to Express. The order router prices it and saves a JSON snapshot. A separate print request recomputes invoice figures.</desc>
+<defs>
+<style>
+text{font:15px 'Segoe UI',sans-serif;fill:#19354b}
+.title{font-size:30px;font-weight:700}
+.h{font-size:18px;font-weight:700}
+.k{font-size:13px;letter-spacing:1.4px;font-weight:700;fill:#136a67}
+.code{font:14px Consolas,monospace}
+.box{fill:white;stroke:#c6d5df;stroke-width:1.5}
+.flow{stroke:#087873;stroke-width:2;fill:none;marker-end:url(#a)}
+.n{fill:#087873}
+.num{fill:white;font-weight:bold;text-anchor:middle}
+.focus{fill:#fff1d9;stroke:#bb6109;stroke-width:2}
+</style>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087873"/></marker>
+</defs>
+<rect width="1200" height="800" fill="#f3f7fa"/>
+<text x="32" y="44" class="title">ShopLedger / sale and invoice</text>
+<circle cx="789" cy="35" r="12" class="n"/><text x="789" y="40" class="num">1</text>
+<text x="810" y="40">Order sequence</text>
+<rect x="966" y="24" width="22" height="22" rx="5" class="focus"/><text x="999" y="40">Invoice ticket</text>
+<rect x="32" y="70" width="322" height="91" rx="10" class="box"/>
+<circle cx="59" cy="99" r="15" class="n"/><text x="59" y="104" class="num">1</text>
+<text x="86" y="105" class="h">Browser · public/</text>
+<text x="51" y="137" class="code">js/app.js  →  POST /api/orders</text>
+<path d="M354 115H407" class="flow"/>
+<rect x="410" y="70" width="366" height="91" rx="10" class="box"/>
+<circle cx="438" cy="99" r="15" class="n"/><text x="438" y="104" class="num">2</text>
+<text x="465" y="105" class="h">server.js · Express</text>
+<text x="430" y="137">Serves public/ and mounts routers at /api</text>
+<rect x="832" y="70" width="336" height="91" rx="10" class="box"/>
+<text x="852" y="105" class="h">config.js</text>
+<text x="852" y="137">Port, shop, GST, coupons and stock</text>
+<path d="M832 115H779" class="flow" stroke-dasharray="5 4"/>
+<path d="M592 161V183H168V204M592 183H1032V204M456 183V204M744 183V204" stroke="#71909f" stroke-width="2" fill="none"/>
+<rect x="32" y="204" width="272" height="80" rx="9" fill="#def4ef" stroke="#087873"/>
+<circle cx="58" cy="231" r="15" class="n"/><text x="58" y="236" class="num">3</text>
+<text x="83" y="237" class="h">routes/orders.js</text><text x="50" y="265">Create, list, fetch and cancel</text>
+<rect x="320" y="204" width="272" height="80" rx="9" class="box"/>
+<text x="338" y="237" class="h">routes/products.js</text><text x="338" y="265">Catalog and active coupons</text>
+<rect x="608" y="204" width="272" height="80" rx="9" class="box"/>
+<text x="626" y="237" class="h">routes/customers.js</text><text x="626" y="265">Accounts and settlements</text>
+<rect x="896" y="204" width="272" height="80" rx="9" class="box"/>
+<text x="914" y="237" class="h">routes/reports.js</text><text x="914" y="265">Dashboard, preview, GST, export</text>
+<path d="M168 284V313M1032 284V313" class="flow"/>
+<rect x="32" y="316" width="688" height="363" rx="12" class="box"/>
+<text x="53" y="348" class="k">ORDER CREATION   /   CALLS IN LIB/</text>
+<path d="M66 383V637" stroke="#a3d5cc" stroke-width="3"/>
+<circle class="n" cx="66" cy="382" r="15"/><text class="num" x="66" y="387">4</text>
+<text x="97" y="387" class="h">store.js</text><text x="304" y="387" class="code">read() → load data/db.json</text>
+<circle class="n" cx="66" cy="425" r="15"/><text class="num" x="66" y="430">5</text>
+<text x="97" y="430" class="h">inventory.js</text><text x="304" y="430" class="code">find() → check() sellable stock</text>
+<circle class="n" cx="66" cy="468" r="15"/><text class="num" x="66" y="473">6</text>
+<text x="97" y="473" class="h">pricing.js + coupons.js</text><text x="304" y="473" class="code">subtotal() → normalizeCode() → validate()</text>
+<circle class="n" cx="66" cy="511" r="15"/><text class="num" x="66" y="516">7</text>
+<text x="97" y="516" class="h">pricing.js + tax.js</text><text x="304" y="516" class="code">computeTotals() → getRateForItem()</text>
+<text x="304" y="538">Allocate discount, then tax each line by HSN.</text>
+<circle class="n" cx="66" cy="568" r="15"/><text class="num" x="66" y="573">8</text>
+<text x="97" y="573" class="h">ledger.js</text><text x="304" y="573" class="code">chargeOrderToKhata() if sold on credit</text>
+<circle class="n" cx="66" cy="609" r="15"/><text class="num" x="66" y="614">9</text>
+<text x="97" y="614" class="h">inventory.js</text><text x="304" y="614" class="code">reserve() → deduct physical stock</text>
+<circle class="n" cx="66" cy="650" r="15"/><text class="num" x="66" y="655">10</text>
+<text x="97" y="655" class="h">orders.js + dates.js</text><text x="304" y="655" class="code">add() → today() and assign order ID</text>
+<path d="M66 679V702" class="flow"/>
+<rect x="750" y="316" width="418" height="100" rx="12" class="box"/>
+<text x="771" y="347" class="h">lib/reports.js</text>
+<text x="771" y="374" class="code">getGstReconciliation()</text>
+<text x="771" y="397">Compares invoice tax and total to saved figures.</text>
+<path d="M958 416V441" class="flow"/>
+<rect x="750" y="444" width="418" height="124" rx="12" class="focus"/>
+<text x="771" y="475" class="h">lib/invoice.js</text>
+<text x="771" y="500" class="code">render() → computeInvoiceFigures()</text>
+<text x="771" y="526">Taxes gross lines before applying the coupon.</text>
+<text x="771" y="548">Uses the default 18% when gstRate is absent.</text>
+<path d="M958 595V571" class="flow"/>
+<rect x="750" y="595" width="418" height="84" rx="12" class="box"/>
+<text x="771" y="622" class="k">SEPARATE PRINT REQUEST   /   SERVER.JS</text>
+<text x="771" y="645" class="code">GET /orders/:id/invoice</text>
+<text x="771" y="666" class="code">store.read() → orders.get() → invoice.render()</text>
+<rect x="32" y="705" width="688" height="70" rx="10" fill="#def4ef" stroke="#087873"/>
+<circle class="n" cx="66" cy="740" r="16"/><text class="num" x="66" y="745">11</text>
+<text x="97" y="735" class="h">lib/store.js</text><text x="304" y="735" class="code">appendAudit() → write()</text>
+<text x="97" y="759">The router returns HTTP 201 with the saved order after the write.</text>
+<path d="M720 740H747M958 705V682" class="flow"/>
+<rect x="750" y="705" width="418" height="70" rx="10" fill="#19354b"/>
+<text x="771" y="733" class="h" style="fill:white">data/db.json</text>
+<text x="771" y="757" style="fill:white">Orders, products, customers, settlements, audit</text>
+</svg>
