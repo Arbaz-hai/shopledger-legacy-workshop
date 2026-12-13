@@ -72,8 +72,8 @@ text{font:15px 'Segoe UI',sans-serif;fill:#19354b}
 <rect x="750" y="444" width="418" height="124" rx="12" class="focus"/>
 <text x="771" y="475" class="h">lib/invoice.js</text>
 <text x="771" y="500" class="code">render() → computeInvoiceFigures()</text>
-<text x="771" y="526">Taxes gross lines before applying the coupon.</text>
-<text x="771" y="548">Uses the default 18% when gstRate is absent.</text>
+<text x="771" y="526">Uses pricing.computeTotals() at print time.</text>
+<text x="771" y="548">Shares checkout discounts and line GST.</text>
 <path d="M958 595V571" class="flow"/>
 <rect x="750" y="595" width="418" height="84" rx="12" class="box"/>
 <text x="771" y="622" class="k">SEPARATE PRINT REQUEST   /   SERVER.JS</text>
