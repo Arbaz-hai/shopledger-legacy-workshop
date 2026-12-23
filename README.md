@@ -26,7 +26,7 @@ Use Git, Node.js and npm. The workshop ran on Windows with Node.js 26.13.1. Thes
 git clone https://github.com/Arbaz-hai/shopledger-legacy-workshop.git
 Set-Location shopledger-legacy-workshop
 npm.cmd install --no-package-lock
-node --test
+npm.cmd test
 npm.cmd start
 ```
 
@@ -34,7 +34,7 @@ Open [localhost:3000](http://localhost:3000). Stop the server with **Ctrl+C**. I
 
 > **Use a disposable checkout for hands-on exercises.** The app writes orders, stock, settlements and audit records directly into `data/db.json`. Keep it local and use sample data. The automated tests use in-memory fixtures and require no running server.
 
-The repository has no root lockfile. The install command preserves that state. Run **`node --test`** directly because the current `npm test` script is a placeholder.
+The repository has no root lockfile. The install command preserves that state. Run **`npm test`** (or `node --test` directly) to execute the full regression suite.
 
 ## Follow a sale
 
@@ -131,20 +131,22 @@ The name `reserve()` also made the cancellation bug easy to miss. The function a
 
 The [starting revision](https://github.com/Arbaz-hai/shopledger-legacy-workshop/tree/68c85a9) contains the original implementation. The [workshop changes](https://github.com/Arbaz-hai/shopledger-legacy-workshop/commit/2309c00) contain the fixes and regression tests.
 
-From the current repository root, create a separate local clone and run today's tests against the old implementation. The commands use a new sibling folder named `shopledger-before`. Choose another name if that folder already exists.
+From the current repository root, create a separate local clone and run the original three workshop test files against the old implementation. The commands use a new sibling folder named `shopledger-before`. Choose another name if that folder already exists.
 
 ```powershell
 git clone --no-local . ../shopledger-before
-if (1) { throw 'Clone failed. Check the destination folder.' }
+if ($LASTEXITCODE -ne 0) { throw 'Clone failed. Check the destination folder.' }
 git -C ../shopledger-before switch --detach 68c85a9
-Copy-Item -Path ./test -Destination ../shopledger-before/test -Recurse
+if ($LASTEXITCODE -ne 0) { throw 'Could not check out the historical revision.' }
+New-Item -ItemType Directory -Path ../shopledger-before/test -Force | Out-Null
+Copy-Item -Path ./test/invoice.test.js,./test/orders-ledger.test.js,./test/inventory.test.js -Destination ../shopledger-before/test/
 Push-Location ../shopledger-before
-node --test
+node --test test/invoice.test.js test/orders-ledger.test.js test/inventory.test.js
 Pop-Location
-node --test
+npm.cmd test
 ```
 
-With the workshop suite, the first run produced **5 passes and 16 failures**. The second run produced **21 passes and 0 failures**. The unit tests load application modules directly, so the historical clone needs no server or npm install for this exercise.
+For the original workshop suite, the historical run produced **5 passes and 16 failures**, and the fixed run produced **21 passes and 0 failures**. The current full suite includes these and later regression tests. The original three files load application modules directly, so the historical clone needs no server or npm install for this exercise. The current full suite also includes HTTP-level tests and requires the dependencies installed above.
 
 To investigate one ticket at a time, run any of these commands in the fixed checkout.
 
